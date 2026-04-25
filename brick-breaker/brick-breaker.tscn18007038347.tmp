@@ -1,0 +1,132 @@
+[gd_scene load_steps=13 format=3 uid="uid://dgrmactywg0op"]
+
+[ext_resource type="Script" uid="uid://h1m2718vjvj8" path="res://brick_breaker.gd" id="1_rpqjk"]
+[ext_resource type="PackedScene" uid="uid://b4w3f86b1d8mq" path="res://brick.tscn" id="2_wf1a5"]
+[ext_resource type="Texture2D" uid="uid://coyql6yk4bvw5" path="res://bg.png" id="4_0app1"]
+[ext_resource type="PackedScene" uid="uid://cmw0lcyetri5i" path="res://laser_scene.tscn" id="6_5o1xk"]
+[ext_resource type="PackedScene" uid="uid://oq5ea4fviy2s" path="res://dot.tscn" id="6_58cvt"]
+[ext_resource type="FontFile" uid="uid://e6x8rfnumrai" path="res://dogicapixel.ttf" id="6_hphu6"]
+[ext_resource type="PackedScene" uid="uid://lomf8cxas5x3" path="res://paddle.tscn" id="6_wjlw7"]
+[ext_resource type="Texture2D" uid="uid://b3euucsvr262t" path="res://game-over-bg.png" id="7_58cvt"]
+[ext_resource type="PackedScene" uid="uid://cpxdmdv16qsvv" path="res://ball.tscn" id="7_hphu6"]
+[ext_resource type="PackedScene" uid="uid://b43w28gfhikoq" path="res://powerup.tscn" id="8_58cvt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_58cvt"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58cvt"]
+size = Vector2(185, 20)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_rpqjk")
+brick_scene = ExtResource("2_wf1a5")
+dot_scene = ExtResource("6_58cvt")
+powerup_scene = ExtResource("8_58cvt")
+ball_scene = ExtResource("7_hphu6")
+laser_scene = ExtResource("6_5o1xk")
+
+[node name="BG" type="Sprite2D" parent="."]
+modulate = Color(0.393866, 0.401841, 0.410971, 1)
+z_index = -1
+position = Vector2(2.38419e-07, 0)
+scale = Vector2(165, 165)
+texture = ExtResource("4_0app1")
+centered = false
+
+[node name="Paddle" parent="." instance=ExtResource("6_wjlw7")]
+position = Vector2(81.4906, 145.606)
+
+[node name="Ball" parent="." instance=ExtResource("7_hphu6")]
+position = Vector2(81.3, 140)
+physics_material_override = SubResource("PhysicsMaterial_58cvt")
+continuous_cd = 2
+
+[node name="bottom_bound" type="Area2D" parent="."]
+collision_layer = 5
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom_bound"]
+position = Vector2(82, 174.5)
+shape = SubResource("RectangleShape2D_58cvt")
+
+[node name="bounding_box" type="StaticBody2D" parent="."]
+collision_layer = 5
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="bounding_box"]
+polygon = PackedVector2Array(0, 0, 165, 0, 165, 165, 194, 165, 194, -25, -32, -25, -32, 167, 0, 167)
+
+[node name="Lives" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 119.0
+offset_top = 156.0
+offset_right = 172.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Lives: 3"
+
+[node name="game_over_bg" type="Sprite2D" parent="."]
+process_mode = 3
+visible = false
+z_index = 2
+position = Vector2(82, 83)
+texture = ExtResource("7_58cvt")
+
+[node name="Label" type="Label" parent="game_over_bg"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.5
+offset_top = -164.0
+offset_right = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="game_over_bg"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -69.0
+offset_right = -11.5
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Restart_button" type="Button" parent="game_over_bg/VBoxContainer"]
+z_index = 9
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Restart"
+
+[node name="Level_select_button" type="Button" parent="game_over_bg/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Level Select"
+
+[connection signal="area_entered" from="Paddle" to="." method="_on_paddle_area_entered"]
+[connection signal="body_entered" from="Paddle" to="." method="_on_paddle_body_entered"]
+[connection signal="body_entered" from="bottom_bound" to="." method="_on_bottom_bound_body_entered"]
+[connection signal="button_up" from="game_over_bg/VBoxContainer/Restart_button" to="." method="_on_restart_button_button_up"]
+[connection signal="pressed" from="game_over_bg/VBoxContainer/Restart_button" to="." method="_on_restart_button_pressed"]

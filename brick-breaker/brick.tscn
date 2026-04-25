@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b4w3f86b1d8mq"]
+
+[ext_resource type="Script" uid="uid://bfsyaihvcutvu" path="res://brick.gd" id="1_awxk8"]
+[ext_resource type="Script" uid="uid://qk3loefknpa" path="res://brick_stats.gd" id="2_5p85m"]
+[ext_resource type="PackedScene" uid="uid://b43w28gfhikoq" path="res://powerup.tscn" id="3_mt0q5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7o117"]
+size = Vector2(20, 12)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1849200045 groups=["Brick"]]
+z_index = 1
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_awxk8")
+stats = ExtResource("2_5p85m")
+powerup_scene = ExtResource("3_mt0q5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=814812699]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=603790771]
+shape = SubResource("RectangleShape2D_7o117")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1045022089 groups=["Brick"]]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=447404037]
+shape = SubResource("RectangleShape2D_7o117")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

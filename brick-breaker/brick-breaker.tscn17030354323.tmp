@@ -1,0 +1,20 @@
+[gd_scene load_steps=7 format=3 uid="uid://dgrmactywg0op"]
+
+[ext_resource type="Script" uid="uid://h1m2718vjvj8" path="res://brick_breaker.gd" id="1_rpqjk"]
+[ext_resource type="Texture2D" uid="uid://b7igpk2djk655" path="res://bg.png" id="1_wuwie"]
+[ext_resource type="PackedScene" uid="uid://b1x1u3uk30j6y" path="res://red-brick.tscn" id="2_wjlw7"]
+[ext_resource type="PackedScene" uid="uid://ch3pa875mc153" path="res://orange-brick.tscn" id="3_hphu6"]
+[ext_resource type="PackedScene" uid="uid://ddwxu8h8fficw" path="res://yellow-brick.tscn" id="4_58cvt"]
+[ext_resource type="PackedScene" uid="uid://baop20qrb4nfi" path="res://steel-brick.tscn" id="5_0app1"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_rpqjk")
+redBrick = ExtResource("2_wjlw7")
+orangeBrick = ExtResource("3_hphu6")
+yellowBrick = ExtResource("4_58cvt")
+steelBrick = ExtResource("5_0app1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(80, 80)
+texture = ExtResource("1_wuwie")

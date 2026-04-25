@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://dgrmactywg0op"]
+
+[ext_resource type="Script" uid="uid://h1m2718vjvj8" path="res://brick_breaker.gd" id="1_rpqjk"]
+[ext_resource type="PackedScene" uid="uid://lomf8cxas5x3" path="res://paddle.tscn" id="6_wjlw7"]
+[ext_resource type="PackedScene" uid="uid://cpxdmdv16qsvv" path="res://ball.tscn" id="7_hphu6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wf1a5"]
+load_path = "res://.godot/imported/bg.png-24bff804693ee063127ad100e04c5185.ctex"
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_58cvt"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58cvt"]
+size = Vector2(185, 20)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_rpqjk")
+
+[node name="BG" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(82, 82)
+texture = SubResource("CompressedTexture2D_wf1a5")
+
+[node name="Paddle" parent="." instance=ExtResource("6_wjlw7")]
+position = Vector2(81.4906, 145.606)
+
+[node name="Ball" parent="." instance=ExtResource("7_hphu6")]
+position = Vector2(81.3, 140)
+physics_material_override = SubResource("PhysicsMaterial_58cvt")
+gravity_scale = 0.0
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="bottom_bound" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom_bound"]
+position = Vector2(82, 174.5)
+shape = SubResource("RectangleShape2D_58cvt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(0, 0, 165, 0, 165, 165, 194, 165, 194, -25, -32, -25, -32, 167, 0, 167)

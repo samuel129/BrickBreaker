@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmw0lcyetri5i"]
+
+[ext_resource type="Script" uid="uid://drm66jrp7c8yl" path="res://laser_scene.gd" id="1_eho3r"]
+[ext_resource type="Texture2D" uid="uid://tinuqcfioalk" path="res://laser-shot.png" id="1_ygksv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vqwg"]
+size = Vector2(4.07, 8.5)
+
+[node name="Area2D" type="Area2D" groups=["Power-up", "laser"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_eho3r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_6vqwg")
+
+[node name="Laser-shot" type="Sprite2D" parent="."]
+texture = ExtResource("1_ygksv")

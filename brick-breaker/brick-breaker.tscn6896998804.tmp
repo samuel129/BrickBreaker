@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3 uid="uid://dgrmactywg0op"]
+
+[ext_resource type="Script" uid="uid://h1m2718vjvj8" path="res://brick_breaker.gd" id="1_rpqjk"]
+[ext_resource type="PackedScene" uid="uid://b4w3f86b1d8mq" path="res://brick.tscn" id="2_wf1a5"]
+[ext_resource type="PackedScene" uid="uid://oq5ea4fviy2s" path="res://dot.tscn" id="6_58cvt"]
+[ext_resource type="FontFile" uid="uid://e6x8rfnumrai" path="res://dogicapixel.ttf" id="6_hphu6"]
+[ext_resource type="PackedScene" uid="uid://lomf8cxas5x3" path="res://paddle.tscn" id="6_wjlw7"]
+[ext_resource type="Texture2D" uid="uid://b3euucsvr262t" path="res://game-over-bg.png" id="7_58cvt"]
+[ext_resource type="PackedScene" uid="uid://cpxdmdv16qsvv" path="res://ball.tscn" id="7_hphu6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wf1a5"]
+load_path = "res://.godot/imported/bg.png-24bff804693ee063127ad100e04c5185.ctex"
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_58cvt"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58cvt"]
+size = Vector2(185, 20)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_rpqjk")
+brick_scene = ExtResource("2_wf1a5")
+dot_scene = ExtResource("6_58cvt")
+
+[node name="BG" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(82, 82)
+texture = SubResource("CompressedTexture2D_wf1a5")
+
+[node name="Paddle" parent="." instance=ExtResource("6_wjlw7")]
+position = Vector2(81.4906, 145.606)
+
+[node name="Ball" parent="." instance=ExtResource("7_hphu6")]
+position = Vector2(81.3, 140)
+physics_material_override = SubResource("PhysicsMaterial_58cvt")
+gravity_scale = 0.0
+continuous_cd = 2
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="bottom_bound" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom_bound"]
+position = Vector2(82, 174.5)
+shape = SubResource("RectangleShape2D_58cvt")
+
+[node name="bounding_box" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="bounding_box"]
+polygon = PackedVector2Array(0, 0, 165, 0, 165, 165, 194, 165, 194, -25, -32, -25, -32, 167, 0, 167)
+
+[node name="Lives" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 119.0
+offset_top = 156.0
+offset_right = 172.0
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Lives: 3"
+
+[node name="game_over_bg" type="Sprite2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(82, 83)
+texture = ExtResource("7_58cvt")
+
+[node name="Label" type="Label" parent="game_over_bg"]
+offset_left = -82.0
+offset_top = -83.0
+offset_right = 83.0
+offset_bottom = 81.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_hphu6")
+theme_override_font_sizes/font_size = 8
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Paddle" to="." method="_on_paddle_body_entered"]
+[connection signal="body_entered" from="bottom_bound" to="." method="_on_bottom_bound_body_entered"]
